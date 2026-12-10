@@ -4,9 +4,10 @@
 with an error certificate for every sample.**
 
 A *sample* here is a set of observations in R^d: the packets of a network connection, the frames of a recording,
-the patches of an image, a bag of instances. MMD is a distance between two such samples, but computing it means
-comparing every observation of one with every observation of the other. AMRep maps each sample to a vector once;
-after that, two samples are compared by the Euclidean distance of their vectors.
+the patches of an image, a bag of instances. MMD is a distance between two such samples
+([defined below](#what-mmd-is)), but computing it means comparing every observation of one with every observation
+of the other. AMRep maps each sample to a vector once; after that, two samples are compared by the Euclidean
+distance of their vectors.
 
 - The distance of two vectors **never exceeds** the MMD of the two samples (Gaussian kernel, plain estimate).
 - Every sample comes with a **certificate** ρ between 0 and 1. For two samples, `d² ≤ MMD² ≤ d² + (ρ₁ + ρ₂)²`,
@@ -18,6 +19,26 @@ AMRep was introduced for fingerprinting network traffic by J. Kohout and T. Pevn
 repository holds an implementation for general use and the code of a follow-up study, which proves the
 statements above, places the method among other estimators of MMD, and tests it on thirteen real data sets. The
 paper on that study is in preparation and is not part of the repository yet.
+
+## What MMD is
+
+The maximum mean discrepancy is a distance between probability distributions that is computed from samples. A
+kernel `k` assigns to every observation `x` a feature `φ(x)` such that `k(x, y) = ⟨φ(x), φ(y)⟩`. A sample is
+represented by the mean of the features of its observations, and the MMD of two samples `X = {x₁, …, xₙ}` and
+`Y = {y₁, …, yₘ}` is the distance between their two means:
+
+```math
+\mathrm{MMD}^2(X, Y) = \frac{1}{n^2}\sum_{i,j} k(x_i, x_j) \;-\; \frac{2}{nm}\sum_{i,j} k(x_i, y_j) \;+\; \frac{1}{m^2}\sum_{i,j} k(y_i, y_j)
+```
+
+With the Gaussian kernel `k(x, y) = exp(-γ‖x − y‖²)` used here, two distributions have MMD zero only if they are
+equal, so the value measures how differently two samples are distributed; it is the statistic of the kernel
+two-sample test. The formula above is the plain (biased) estimate, which is what this package approximates and
+what `amrep.mmd2` computes exactly. The standard reference is
+
+> A. Gretton, K. M. Borgwardt, M. J. Rasch, B. Schölkopf and A. Smola.
+> [A kernel two-sample test](https://www.jmlr.org/papers/v13/gretton12a.html).
+> *Journal of Machine Learning Research* 13(25):723–773, 2012.
 
 ## What is in this repository
 
