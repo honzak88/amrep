@@ -1,0 +1,42 @@
+d=1 done, 3s
+d=2 done, 5s
+d=3 done, 7s
+d=5 done, 13s
+
+A. median |estimate - MMD^2| / MMD^2 over 300 pairs (RFF: mean over 5 feature draws)
+d  kind     g*eps^2  m     AMRep     RFF(D=m)  RFF(64)  RFF(256)  RFF(1024)  RFF(4096)
+1  covered  0.25     8     1.17e-02  0.449     0.146    0.054     0.024      0.018
+1  covered  0.5      6     5.19e-02  0.370     0.146    0.054     0.024      0.018
+1  covered  1.0      5     2.70e-01  0.426     0.146    0.054     0.024      0.018
+1  fresh    0.25     8     1.15e-02  0.446     0.138    0.053     0.023      0.017
+1  fresh    0.5      6     5.43e-02  0.352     0.138    0.053     0.023      0.017
+1  fresh    1.0      5     2.55e-01  0.400     0.138    0.053     0.023      0.017
+2  covered  0.25     91    4.93e-04  0.080     0.122    0.054     0.033      0.012
+2  covered  0.5      51    1.13e-02  0.133     0.122    0.054     0.033      0.012
+2  covered  1.0      27    1.70e-01  0.184     0.122    0.054     0.033      0.012
+2  fresh    0.25     91    7.55e-04  0.085     0.119    0.054     0.031      0.012
+2  fresh    0.5      51    1.14e-02  0.120     0.119    0.054     0.031      0.012
+2  fresh    1.0      27    1.63e-01  0.181     0.119    0.054     0.031      0.012
+3  covered  0.25     288   7.15e-04  0.050     0.130    0.053     0.039      0.016
+3  covered  0.5      145   1.65e-02  0.119     0.130    0.053     0.039      0.016
+3  covered  1.0      65    1.27e-01  0.150     0.130    0.053     0.039      0.016
+3  fresh    0.25     288   1.35e-03  0.053     0.130    0.055     0.039      0.016
+3  fresh    0.5      145   1.69e-02  0.116     0.130    0.055     0.039      0.016
+3  fresh    1.0      65    1.24e-01  0.155     0.130    0.055     0.039      0.016
+5  covered  0.25     1460  1.86e-03  0.042     0.136    0.083     0.039      0.024
+5  covered  0.5      795   1.69e-02  0.068     0.136    0.083     0.039      0.024
+5  covered  1.0      360   9.77e-02  0.059     0.136    0.083     0.039      0.024
+5  fresh    0.25     1460  1.47e-02  0.041     0.129    0.077     0.038      0.022
+5  fresh    0.5      795   3.39e-02  0.065     0.129    0.077     0.038      0.022
+5  fresh    1.0      360   1.21e-01  0.063     0.129    0.077     0.038      0.022
+
+B. 1-NN on synthetic classes (d=2, 5 seeds): accuracy and share of queries with the same nearest neighbour as exact MMD
+sample sizes     embedding                    1-NN acc   same NN as exact
+class-dependent  AMRep, g*eps^2=0.25 (m~89)   0.979      0.995
+class-dependent  RFF, D = m                   0.981      0.724
+class-dependent  RFF, D = 1024                0.979      0.907
+class-dependent  RFF, D = 4096                0.979      0.957
+log-uniform      AMRep, g*eps^2=0.25 (m~89)   0.987      0.996
+log-uniform      RFF, D = m                   0.984      0.741
+log-uniform      RFF, D = 1024                0.988      0.912
+log-uniform      RFF, D = 4096                0.986      0.957

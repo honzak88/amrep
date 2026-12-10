@@ -1,0 +1,110 @@
+Per data set: verdict, length, errors (AMRep, RFF, Nystrom uniform, Nystrom k-means), same NN (AMRep, RFF), hits
+  ItalyPower      cover 251      AMRep        m=251   err 0.0020 0.0775 0.0107 0.0006 | nn 0.992 0.667 | bacc exact 0.915 AMRep 0.916 RFF 0.901 | hits 5/5 | rho 0.043 hits with certificate 5/5, by same NN 5/5 | worst5 0.0035 0.1453 0.0322 0.0093
+  GunPoint        cover 26       AMRep        m=26    err 0.0114 0.3461 0.0723 0.0001 | nn 0.979 0.721 | bacc exact 0.876 AMRep 0.873 RFF 0.864 | hits 5/5 | rho 0.081 hits with certificate 5/5, by same NN 5/5 | worst5 0.0232 0.3856 0.0971 0.0015
+  OSULeaf         cover 196      AMRep        m=196   err 0.0014 0.0808 0.0134 0.0009 | nn 0.999 0.748 | bacc exact 0.560 AMRep 0.560 RFF 0.551 | hits 5/5 | rho 0.041 hits with certificate 5/5, by same NN 5/5 | worst5 0.0022 0.1366 0.0267 0.0069
+  PLAID           cover $>$4096  RFF          m=4096  err 0.0777 0.0147 0.0000 0.0000 | nn 0.876 0.963 | bacc exact 0.578 AMRep 0.577 RFF 0.583 | hits 3/5 | rho 0.240 hits with certificate 3/5, by same NN 5/5 | worst5 0.3231 0.0324 0.0285 0.0252
+  BasicMotions    cover 161      AMRep        m=161   err 0.0103 0.0759 0.0047 0.0023 | nn 1.000 0.883 | bacc exact 1.000 AMRep 1.000 RFF 1.000 | hits 5/5 | rho 0.082 hits with certificate 5/5, by same NN 5/5 | worst5 0.0150 0.1220 0.0156 0.0109
+  CorelDogs       cover 1316     AMRep        m=1316  err 0.0170 0.0308 0.0132 0.0088 | nn 0.960 0.843 | bacc exact 0.686 AMRep 0.684 RFF 0.689 | hits 5/5 | rho 0.142 hits with certificate 3/5, by same NN 5/5 | worst5 0.0446 0.0473 0.0631 0.0436
+  Protein         cover 2292     AMRep        m=2292  err 0.0341 0.0457 0.0421 0.0269 | nn 0.956 0.803 | bacc exact 0.577 AMRep 0.577 RFF 0.562 | hits 3/5 | rho 0.240 hits with certificate 2/5, by same NN 5/5 | worst5 0.0943 0.0692 0.1172 0.0837
+  JapaneseVowels  cover 2483     AMRep        m=2483  err 0.0236 0.0177 0.0275 0.0214 | nn 0.979 0.899 | bacc exact 0.970 AMRep 0.971 RFF 0.968 | hits 0/5 | rho 0.272 hits with certificate 5/5, by same NN 5/5 | worst5 0.0722 0.0258 0.0869 0.0769
+  DigitPatches    cover $>$4096  RFF          m=4096  err 0.3372 0.0147 0.2853 0.2572 | nn 0.788 0.925 | bacc exact 0.987 AMRep 0.981 RFF 0.988 | hits 5/5 | rho 0.548 hits with certificate 5/5, by same NN 4/5 | worst5 0.3686 0.0228 0.3421 0.3129
+  Birds           cover 34       AMRep        m=34    err 0.1384 0.1441 0.1035 0.0579 | nn 0.773 0.401 | bacc exact 0.940 AMRep 0.937 RFF 0.922 | hits 3/5 | rho 0.222 hits with certificate 2/5, by same NN 5/5 | worst5 0.2074 0.2410 0.1620 0.0939
+  Musk1           cover 113      AMRep        m=113   err 0.3813 0.2244 0.3955 0.3116 | nn 0.740 0.540 | bacc exact 0.787 AMRep 0.773 RFF 0.800 | hits 0/5 | rho 0.527 hits with certificate 5/5, by same NN 5/5 | worst5 0.5551 0.3205 0.5652 0.4822
+  Musk2           cover 111      AMRep        m=111   err 0.3079 0.2175 0.3907 0.2758 | nn 0.747 0.653 | bacc exact 0.769 AMRep 0.692 RFF 0.689 | hits 0/5 | rho 0.369 hits with certificate 5/5, by same NN 5/5 | worst5 0.4130 0.3065 0.5204 0.4044
+  Elephant        cover 131      AMRep        m=131   err 0.2981 0.0930 0.1553 0.0962 | nn 0.742 0.645 | bacc exact 0.776 AMRep 0.782 RFF 0.752 | hits 0/5 | rho 0.361 hits with certificate 5/5, by same NN 4/5 | worst5 0.4259 0.1623 0.4103 0.3347
+rule with the certificate (AMRep only if rho <= 0.15): hits 55 of 65 ; size rule judged by the same-neighbour share: hits 63 of 65
+one embedding costs as much as 0.3 to 36 exact comparisons (median 12)
+rule: hits 39 of 65 splits; sets with all splits hit: 6 of 13
+
+Median relative error by vector length (mean over splits); columns: [64, 256, 1024, 4096]
+  ItalyPower      AMRep               0.2531    0.0015    0.0000    0.0000
+  ItalyPower      RFF                 0.1452    0.0623    0.0314    0.0189
+  ItalyPower      Nystrom uniform     0.1079    0.0068    0.0000    0.0000
+  ItalyPower      Nystrom k-means     0.0534    0.0006    0.0000    0.0000
+  GunPoint        AMRep               0.0018    0.0000    0.0000    0.0000
+  GunPoint        RFF                 0.2141    0.1128    0.0435    0.0249
+  GunPoint        Nystrom uniform     0.0002    0.0000    0.0000    0.0000
+  GunPoint        Nystrom k-means     0.0000    0.0000    0.0000    0.0000
+  OSULeaf         AMRep               0.1618    0.0002    0.0000    0.0000
+  OSULeaf         RFF                 0.1968    0.0816    0.0278    0.0210
+  OSULeaf         Nystrom uniform     0.0903    0.0088    0.0005    0.0000
+  OSULeaf         Nystrom k-means     0.0376    0.0004    0.0000    0.0000
+  PLAID           AMRep               0.6843    0.6831    0.6184    0.0777
+  PLAID           RFF                 0.1571    0.0493    0.0277    0.0147
+  PLAID           Nystrom uniform     0.0192    0.0059    0.0001    0.0000
+  PLAID           Nystrom k-means     0.0160    0.0019    0.0001    0.0000
+  BasicMotions    AMRep               0.1585    0.0031    0.0000    0.0000
+  BasicMotions    RFF                 0.1183    0.0557    0.0366    0.0146
+  BasicMotions    Nystrom uniform     0.0133    0.0025    0.0001    0.0000
+  BasicMotions    Nystrom k-means     0.0075    0.0010    0.0001    0.0000
+  CorelDogs       AMRep               0.6608    0.2358    0.0245    0.0004
+  CorelDogs       RFF                 0.1074    0.0548    0.0316    0.0145
+  CorelDogs       Nystrom uniform     0.2982    0.0910    0.0175    0.0008
+  CorelDogs       Nystrom k-means     0.2271    0.0709    0.0121    0.0011
+  Protein         AMRep               0.6924    0.2990    0.0495    0.0098
+  Protein         RFF                 0.1217    0.0628    0.0320    0.0148
+  Protein         Nystrom uniform     0.4468    0.2056    0.0652    0.0129
+  Protein         Nystrom k-means     0.3739    0.1525    0.0393    0.0105
+  JapaneseVowels  AMRep               0.7286    0.3212    0.0755    0.0118
+  JapaneseVowels  RFF                 0.1175    0.0631    0.0297    0.0155
+  JapaneseVowels  Nystrom uniform     0.5729    0.2630    0.0799    0.0135
+  JapaneseVowels  Nystrom k-means     0.4040    0.1925    0.0566    0.0130
+  DigitPatches    AMRep               0.8774    0.7194    0.5291    0.3372
+  DigitPatches    RFF                 0.1215    0.0591    0.0301    0.0147
+  DigitPatches    Nystrom uniform     0.8237    0.6465    0.4559    0.2853
+  DigitPatches    Nystrom k-means     0.7292    0.5541    0.3943    0.2572
+  Birds           AMRep               0.1412    0.0329    0.0056    0.0007
+  Birds           RFF                 0.1638    0.0742    0.0424    0.0168
+  Birds           Nystrom uniform     0.0976    0.0238    0.0057    0.0009
+  Birds           Nystrom k-means     0.0529    0.0155    0.0039    0.0009
+  Musk1           AMRep               0.3619    0.1385
+  Musk1           RFF                 0.1224    0.0652
+  Musk1           Nystrom uniform     0.3744    0.1430
+  Musk1           Nystrom k-means     0.2538    0.1513
+  Musk2           AMRep               0.2084    0.0675    0.0211    0.0023
+  Musk2           RFF                 0.1317    0.0818    0.0373    0.0205
+  Musk2           Nystrom uniform     0.2830    0.1159    0.0316    0.0023
+  Musk2           Nystrom k-means     0.1764    0.0588    0.0193    0.0027
+  Elephant        AMRep               0.6977    0.0807
+  Elephant        RFF                 0.1395    0.0680
+  Elephant        Nystrom uniform     0.2635    0.0795
+  Elephant        Nystrom k-means     0.1899    0.0457
+
+certificate: 292 cells (data set, split, landmark set); rho <= 0.15 in 122, of which error <= 5% in 122; rho > 0.15 in 170, of which error <= 5% in 30
+  largest error with rho <= 0.15: 0.0340; pairs checked 439920, below zero 0, above the bound 0; median of the cells' median gap/bound 0.0518
+
+drift (means over splits):
+  OSULeaf         0.0004 0.0002 0.0001 0.0000 0.0000 0.0337
+  PLAID           0.4157 0.4847 0.5307 0.5623 0.6204 0.0254
+  BasicMotions    0.0210 0.0466 0.0248 0.0034 0.0001 0.0416
+  JapaneseVowels  0.3383 0.6647 0.3987 0.4319 0.0856 0.0281
+  DigitPatches    0.6850 0.7403 0.7070 0.5919 0.5408 0.0299
+
+certificate as a criterion, by choice of landmarks (cells: data set, split, landmark set)
+  cover: 292 cells, 439920 pairs, below zero 0, above the bound 0
+    rho in (0, 0.15]: 122 cells; error <= 5% in 122, largest 0.0340, median 0.0002; closer to MMD than RFF in 122, median factor 173; same NN at least as often as RFF in 122, smallest same-NN share 0.922
+    rho in (0.15, 0.3]: 53 cells; error <= 5% in 30, largest 0.1731, median 0.0307; closer to MMD than RFF in 31, median factor 1.1; same NN at least as often as RFF in 50, smallest same-NN share 0.698
+    rho in (0.3, 1]: 117 cells; error <= 5% in 0, largest 0.9951, median 0.3346; closer to MMD than RFF in 3, median factor 0.174; same NN at least as often as RFF in 56, smallest same-NN share 0.141
+  k-means: 292 cells, 439920 pairs, below zero 0, above the bound 0
+    rho in (0, 0.15]: 141 cells; error <= 5% in 141, largest 0.0449, median 0.0003; closer to MMD than RFF in 141, median factor 171; same NN at least as often as RFF in 136, smallest same-NN share 0.841
+    rho in (0.15, 0.3]: 71 cells; error <= 5% in 47, largest 0.2791, median 0.0267; closer to MMD than RFF in 55, median factor 1.5; same NN at least as often as RFF in 58, smallest same-NN share 0.633
+    rho in (0.3, 1]: 80 cells; error <= 5% in 6, largest 0.9632, median 0.2011; closer to MMD than RFF in 4, median factor 0.349; same NN at least as often as RFF in 55, smallest same-NN share 0.267
+  uniform: 292 cells, 439920 pairs, below zero 0, above the bound 0
+    rho in (0, 0.15]: 129 cells; error <= 5% in 126, largest 0.0635, median 0.0010; closer to MMD than RFF in 129, median factor 40.6; same NN at least as often as RFF in 125, smallest same-NN share 0.841
+    rho in (0.15, 0.3]: 68 cells; error <= 5% in 40, largest 0.2468, median 0.0286; closer to MMD than RFF in 39, median factor 1.14; same NN at least as often as RFF in 54, smallest same-NN share 0.647
+    rho in (0.3, 1]: 95 cells; error <= 5% in 4, largest 0.9806, median 0.2623; closer to MMD than RFF in 9, median factor 0.291; same NN at least as often as RFF in 52, smallest same-NN share 0.218
+
+extent of the data (first split): kernel width in sd, largest |coordinate|, observations beyond 3 sd, landmarks of a farthest-point cover beyond 3 sd
+  ItalyPower         0.364    3.3  0.0001  0.002  (m = 1024, gamma eps^2 = 0.04)
+  GunPoint           0.700    2.5  0.0000  0.000  (m = 1024, gamma eps^2 = 0.00)
+  OSULeaf            0.353    3.7  0.0014  0.038  (m = 1024, gamma eps^2 = 0.03)
+  PLAID              0.023   14.8  0.0356  0.663  (m = 1024, gamma eps^2 = 17.62)
+  BasicMotions       5.199   17.4  0.0558  0.263  (m = 1024, gamma eps^2 = 0.03)
+  CorelDogs          1.701   82.2  0.0716  0.187  (m = 1024, gamma eps^2 = 0.32)
+  Protein            1.624    8.1  0.0643  0.127  (m = 1024, gamma eps^2 = 0.47)
+  JapaneseVowels     2.380    4.1  0.0160  0.034  (m = 1024, gamma eps^2 = 0.48)
+  DigitPatches       2.951    1.7  0.0000  0.000  (m = 1024, gamma eps^2 = 0.89)
+  Birds             16.079   28.7  0.2756  0.518  (m = 1024, gamma eps^2 = 0.06)
+  Musk1             36.260   17.6  0.3697  0.418  (m = 256, gamma eps^2 = 0.03)
+  Musk2             18.660   14.1  0.4762  0.361  (m = 1024, gamma eps^2 = 0.07)
+  Elephant          20.524   37.3  0.6024  0.996  (m = 256, gamma eps^2 = 0.13)

@@ -1,0 +1,25 @@
+# The paper is in preparation and not published yet. To add it to the repository, delete the next line.
+paper/
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz
+# Python
+__pycache__/
+*.pyc
+.venv/
+experiments/data/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/

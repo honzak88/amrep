@@ -1,0 +1,33 @@
+[class-dependent] lifted-Euclidean 1-NN equals corrected 1-NN for 1.000 of queries; |L|=89
+class-dependent done, 18s
+[log-uniform] lifted-Euclidean 1-NN equals corrected 1-NN for 1.000 of queries; |L|=88
+log-uniform done, 28s
+[equal (n=50)] lifted-Euclidean 1-NN equals corrected 1-NN for 1.000 of queries; |L|=95
+equal (n=50) done, 34s
+
+8 classes, d=2, 40 database + 40 query samples per class, 5 seeds; mean (sd) over seeds
+sample sizes     method                                   1-NN acc       5-NN acc       1-NN cls 0-3  1-NN cls 4-7  same 1-NN as exact biased
+class-dependent  exact MMD, biased (eq. 1)                0.979 (0.011)  0.977 (0.013)  0.959         1.000         1.000
+class-dependent  exact MMD, unbiased                      0.777 (0.143)  0.909 (0.067)  0.940         0.614         0.145
+class-dependent  AMRep, g*eps^2=0.25                      0.979 (0.011)  0.977 (0.013)  0.959         1.000         0.995
+class-dependent  AMRep corrected, g*eps^2=0.25            0.776 (0.143)  0.909 (0.067)  0.940         0.612         0.144
+class-dependent  no whitening (phi only), g*eps^2=0.25    0.976 (0.011)  0.974 (0.016)  0.953         1.000         0.661
+class-dependent  AMRep, g*eps^2=4                         0.954 (0.012)  0.951 (0.011)  0.912         0.995         0.216
+class-dependent  AMRep corrected, g*eps^2=4               0.577 (0.127)  0.762 (0.110)  0.798         0.356         0.031
+class-dependent  no whitening (phi only), g*eps^2=4       0.954 (0.012)  0.951 (0.011)  0.912         0.996         0.216
+log-uniform      exact MMD, biased (eq. 1)                0.987 (0.007)  0.987 (0.004)  0.982         0.991         1.000
+log-uniform      exact MMD, unbiased                      0.953 (0.020)  0.976 (0.010)  0.945         0.960         0.053
+log-uniform      AMRep, g*eps^2=0.25                      0.987 (0.007)  0.987 (0.004)  0.982         0.991         0.996
+log-uniform      AMRep corrected, g*eps^2=0.25            0.953 (0.020)  0.976 (0.010)  0.945         0.960         0.053
+log-uniform      no whitening (phi only), g*eps^2=0.25    0.979 (0.010)  0.983 (0.006)  0.974         0.985         0.672
+log-uniform      AMRep, g*eps^2=4                         0.943 (0.010)  0.943 (0.011)  0.929         0.957         0.248
+log-uniform      AMRep corrected, g*eps^2=4               0.785 (0.081)  0.861 (0.067)  0.815         0.755         0.014
+log-uniform      no whitening (phi only), g*eps^2=4       0.942 (0.010)  0.943 (0.012)  0.927         0.957         0.248
+equal (n=50)     exact MMD, biased (eq. 1)                1.000 (0.000)  1.000 (0.000)  1.000         1.000         1.000
+equal (n=50)     exact MMD, unbiased                      1.000 (0.000)  1.000 (0.000)  1.000         1.000         0.897
+equal (n=50)     AMRep, g*eps^2=0.25                      1.000 (0.000)  1.000 (0.000)  1.000         1.000         0.996
+equal (n=50)     AMRep corrected, g*eps^2=0.25            1.000 (0.000)  1.000 (0.000)  1.000         1.000         0.894
+equal (n=50)     no whitening (phi only), g*eps^2=0.25    0.999 (0.001)  0.999 (0.002)  0.999         1.000         0.644
+equal (n=50)     AMRep, g*eps^2=4                         0.996 (0.005)  0.995 (0.004)  0.994         0.997         0.195
+equal (n=50)     AMRep corrected, g*eps^2=4               0.996 (0.005)  0.996 (0.003)  0.995         0.997         0.183
+equal (n=50)     no whitening (phi only), g*eps^2=4       0.996 (0.005)  0.995 (0.004)  0.994         0.997         0.196

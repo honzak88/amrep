@@ -1,0 +1,37 @@
+(a) 1-NN accuracy, AMRep g*eps^2=0.25, ranking by ||s_i-s_j||^2 - lam*c_j (lam=0 plain, lam=1 unbiased, lam=-1 adds the term); mean over 5 seeds
+sample sizes     rule                     all     queries n<=15  queries n>15
+class-dependent  lam=-1.00                0.938   0.876          1.000
+class-dependent  lam=-0.50                0.964   0.929          1.000
+class-dependent  lam=+0.00                0.979   0.959          1.000
+class-dependent  lam=+0.25                0.981   0.961          1.000
+class-dependent  lam=+0.50                0.952   0.960          0.945
+class-dependent  lam=+1.00                0.776   0.940          0.612
+class-dependent  pooled class prototype   0.971   0.941          1.000
+log-uniform      lam=-1.00                0.985   0.956          0.999
+log-uniform      lam=-0.50                0.984   0.952          1.000
+log-uniform      lam=+0.00                0.987   0.960          1.000
+log-uniform      lam=+0.25                0.981   0.943          1.000
+log-uniform      lam=+0.50                0.969   0.925          0.991
+log-uniform      lam=+1.00                0.953   0.900          0.978
+log-uniform      pooled class prototype   0.982   0.949          0.998
+
+(b) two-state Markov-modulated observations, |L|=42; v_within=0.496, v_between=0.230
+stay prob  n    ||mean s - s(Pbar)||  E||s-s(Pbar)||^2  iid prediction v/n  Markov prediction  n_eff   mean c_X
+0.5        20   0.0054                0.03745           0.03629             0.03629            19.4    0.03615
+0.5        100  0.0031                0.00730           0.00726             0.00726            99.4    0.00726
+0.8        20   0.0047                0.06526           0.03629             0.06642            11.1    0.03473
+0.8        100  0.0040                0.01367           0.00726             0.01397            53.1    0.00719
+0.95       20   0.0120                0.15101           0.03629             0.15213            4.8     0.03029
+0.95       100  0.0050                0.04430           0.00726             0.04444            16.4    0.00688
+non-identical (3 points from one distribution + 17 from another): ||mean s - s(Pbar)|| = 0.0046; E||s-s(Pbar)||^2 = 0.02216; exact (3 v_h + 17 v_0)/n^2 = 0.02207; bound 1/n = 0.050
+
+(c) nested covers |L1|=27 (g*eps^2=1) inside |L2|=89 (g*eps^2=0.25), 300 pairs of fresh samples
+monotone d_L1^2 <= d_L2^2 <= MMD^2 in all pairs: True
+two-level estimate (d_L2^2 - d_L1^2) / true gap of L1: median 0.995, min 0.890
+true gap of L1 / sampling part (rho1^2/n1 + rho2^2/n2): median 8.31; true gap / certificate: median 0.052
+
+(d) L={l}, P=delta(l+eps*u), Q=delta(l-eps*u):  d_L = 0
+g*eps^2=0.01  MMD^2=0.0784  d_L^2=0.0e+00  bound 4(1-exp(-2 g eps^2))=0.0792  ratio=0.990
+g*eps^2=0.05  MMD^2=0.3625  d_L^2=0.0e+00  bound 4(1-exp(-2 g eps^2))=0.3807  ratio=0.952
+g*eps^2=0.25  MMD^2=1.2642  d_L^2=0.0e+00  bound 4(1-exp(-2 g eps^2))=1.5739  ratio=0.803
+g*eps^2=1.0   MMD^2=1.9634  d_L^2=0.0e+00  bound 4(1-exp(-2 g eps^2))=3.4587  ratio=0.568

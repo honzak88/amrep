@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amrep"
+version = "0.1.0"
+description = "Fixed-landmark embeddings of samples whose Euclidean distance approximates the maximum mean discrepancy (MMD), with a per-sample error certificate"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jan Kohout" }]
+keywords = ["maximum mean discrepancy", "MMD", "kernel mean embedding", "Nystrom", "two-sample", "set embedding"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+
+[project.urls]
+Repository = "https://github.com/honzak88/amrep"
+Issues = "https://github.com/honzak88/amrep/issues"
+
+[project.optional-dependencies]
+test = ["pytest"]
+experiments = ["scikit-learn>=1.3", "matplotlib>=3.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

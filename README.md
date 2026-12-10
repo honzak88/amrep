@@ -1,0 +1,278 @@
+# AMRep
+
+**One fixed-length vector per sample, whose Euclidean distances approximate the maximum mean discrepancy (MMD),
+with an error certificate for every sample.**
+
+A *sample* here is a set of observations in R^d: the packets of a network connection, the frames of a recording,
+the patches of an image, a bag of instances. MMD is a distance between two such samples, but computing it means
+comparing every observation of one with every observation of the other. AMRep maps each sample to a vector once;
+after that, two samples are compared by the Euclidean distance of their vectors.
+
+- The distance of two vectors **never exceeds** the MMD of the two samples (Gaussian kernel, plain estimate).
+- Every sample comes with a **certificate** ρ between 0 and 1. For two samples, `d² ≤ MMD² ≤ d² + (ρ₁ + ρ₂)²`,
+  so the error of each comparison is bounded without computing MMD.
+- The vectors have a fixed length, can be updated as observations arrive, merged, stored, and searched with any
+  tool for Euclidean vectors.
+
+AMRep was introduced for fingerprinting network traffic by J. Kohout and T. Pevný (IEEE TIFS, 2018). This
+repository holds an implementation for general use and the code of a follow-up study, which proves the
+statements above, places the method among other estimators of MMD, and tests it on thirteen real data sets. The
+paper on that study is in preparation and is not part of the repository yet.
+
+## What is in this repository
+
+| Path | Content |
+|---|---|
+| [`src/amrep/`](src/amrep) | The Python package: an implementation of AMRep for general use (NumPy and SciPy only) |
+| [`examples/`](examples) | Five short scripts that show how to use the package |
+| [`tests/`](tests) | Test suite of the package (pytest) |
+| [`benchmarks/`](benchmarks) | Timing of the package against the reference implementation |
+| [`experiments/`](experiments) | Code and results of every experiment of the follow-up study, with its own [README](experiments/README.md) |
+
+The package and the experiments are independent. The experiments use a plain reference implementation
+(`experiments/amrep_reference.py`) that is kept as it was when the stored results were produced; the test
+suite checks the package against it.
+
+## Installation
+
+```
+git clone https://github.com/honzak88/amrep.git
+cd amrep
+pip install .
+```
+
+or, without the examples and experiments, `pip install git+https://github.com/honzak88/amrep.git`.
+
+Python 3.9 or later with NumPy and SciPy. The package is not on PyPI. It was tested with Python 3.10
+(NumPy 2.2, SciPy 1.15) and Python 3.13 (NumPy 2.5, SciPy 1.18); older versions are untested.
+
+## Quick start
+
+```python
+import numpy as np
+import amrep
+
+# 200 samples of 20 to 100 two-dimensional observations, and separate training observations
+samples, labels, classes = amrep.datasets.mixture_samples(n_classes=4, samples_per_class=50,
+                                                          sample_size=(20, 100), dim=2, random_state=0)
+train = np.concatenate([amrep.datasets.draw_sample(c, 500, random_state=i) for i, c in enumerate(classes)])
+
+model = amrep.AMRep(n_landmarks=256, gamma=2.0, random_state=0).fit(train)   # fixes the landmarks
+emb = model.embed(samples)                         # emb.vectors: (200, 256), emb.rho: (200,)
+
+print(amrep.interpret_certificate(emb.rho))        # can the approximation be trusted on these samples?
+d2 = amrep.sq_dists(emb.vectors)                   # approximates squared MMD between all pairs, from below
+lower, upper = amrep.mmd2_bounds(emb)              # lower <= squared MMD <= upper, for every pair
+```
+
+[`examples/01_quickstart.py`](examples/01_quickstart.py) runs this and checks it against exact MMD:
+
+```
+accept (mean rho = 0.024 <= 0.15): in the experiments on real data the squared distance was then within 5 % of the squared MMD
+relative error of the squared distance: median 0.01%, largest 3.67%
+the embedding distance never exceeds MMD: largest excess 8.9e-16
+samples   0 and  60 (classes 0 and 1): 0.2559 <= MMD^2 <= 0.2629   (exact: 0.2560)
+```
+
+## When to use it, and when not
+
+These are the conclusions of the follow-up study. The evidence is in [`experiments/`](experiments): the scripts,
+their stored results, and `exp7_check.py`, which recomputes the numbers quoted below from the result files.
+
+**Use AMRep** when
+1. many samples are compared with one another (nearest-neighbour search, clustering, retrieval),
+2. the landmarks can be built from data that look like the samples to come, and
+3. the mean certificate of fresh samples is small at a number of landmarks you can afford.
+
+**Do not use it** for a single pair of samples or a calibrated two-sample test, without representative training
+data, or when the certificate stays high: random Fourier features are then closer to MMD.
+
+What decides is the certificate, which is computed from the vectors alone. In the experiments on thirteen real
+data sets:
+
+| Mean ρ of fresh samples | Observed | What to do |
+|---|---|---|
+| ρ ≤ 0.15 | Squared distance within 5 % of squared MMD in all 263 cases, and closer to it than random Fourier features of the same length in every one | Use AMRep |
+| 0.15 < ρ ≤ 0.3 | Median error 3 %, up to 28 % | Add landmarks if you can |
+| ρ > 0.3 | Random Fourier features closer to MMD in 190 of 197 cases | Use random features, or rebuild the landmarks |
+
+The thresholds are empirical, and the criterion is sufficient, not necessary: a certificate above 0.15 means that
+accuracy is not assured, not that it is absent. The bound `MMD² ≤ d² + (ρ₁ + ρ₂)²` is a theorem and holds always;
+its proof is part of the paper in preparation, and the test suite checks it numerically.
+Neither the number of coordinates of the data nor the size of a cover predicts which case applies.
+
+## Using the package
+
+### Fitting
+
+```python
+model = amrep.AMRep(n_landmarks=256, gamma="median", landmarks="kmeans", random_state=0).fit(X)
+```
+
+`X` holds training observations, one per row (or a collection of samples, which is pooled). Fitting fixes the
+landmarks; **vectors are comparable only if they come from the same fitted model**.
+
+- `gamma` is the width of the kernel `exp(-gamma * ||x - y||²)`. The default takes one over the median squared
+  distance of the training observations. Choose the width for your task, not for the approximation; a narrower
+  kernel needs more landmarks.
+- `landmarks` chooses the construction:
+
+  | Value | Landmarks | Use it when |
+  |---|---|---|
+  | `"kmeans"` (default) | centres of a k-means clustering | always, unless one of the cases below applies; reaches a given accuracy with the fewest landmarks |
+  | `"cover"` | a cover of the training observations: farthest-first with `n_landmarks`, or the greedy cover of radius `epsilon` (Algorithm 1 of the 2018 paper) | a bound is needed before any sample is seen (`model.rho_bound_`), for example for rare samples; not for data spread over hundreds of kernel widths |
+  | `"uniform"` | training observations drawn at random | the cheapest construction is wanted |
+  | an array | the rows of the array | you have your own landmarks |
+
+### Embedding
+
+```python
+emb = model.embed(samples)            # vectors, certificates and sizes
+vectors = model.transform(samples)    # vectors only: the fast path
+```
+
+Samples can be passed as a list of 2-D arrays with one `(n_i, d)` array per sample, as a 3-D array
+`(n_samples, n, d)` when all samples have the same size, or as one flat `(N, d)` array with
+`lengths=[n_1, n_2, ...]`. A 2-D array without `lengths` is one sample.
+
+The certificate costs more than the vector: about `n · m²` operations for a sample of `n` observations and `m`
+landmarks, against `n · m · d + m²` for the vector. For large samples, `model.embed(samples, max_obs=200)`
+estimates each certificate from at most 200 observations of the sample.
+
+### Comparing
+
+```python
+d2 = amrep.sq_dists(emb_a.vectors, emb_b.vectors)       # squared distances, a lower bound on squared MMD
+lower, upper = amrep.mmd2_bounds(emb_a, emb_b)          # with the certificates: lower <= squared MMD <= upper
+idx, dist2 = amrep.nearest_neighbors(queries.vectors, database.vectors, k=5)
+```
+
+`amrep.mmd2(X, Y, gamma)` and `amrep.pairwise_mmd2(samples, gamma=...)` compute exact MMD, to check an embedding
+on a subset of the data.
+
+The two bounds hold up to rounding error. With thousands of landmarks and a wide kernel the kernel matrix of the
+landmarks is close to singular, and in a test with 4,096 landmarks the bounds were off by up to 3e-11.
+
+### How many landmarks
+
+Take the smallest number for which the certificate of samples that did not contribute landmarks is at most 0.15:
+
+```python
+model, report = amrep.choose_n_landmarks(X_train, held_out_samples, candidates=(64, 256, 1024, 4096), gamma=0.5)
+```
+
+`report` lists the mean and the largest certificate for every number tried
+([`examples/03_choosing_landmarks.py`](examples/03_choosing_landmarks.py)).
+
+### Streaming and merging
+
+```python
+sketch = model.sketch()               # running embedding of one sample
+sketch.update(new_observations)       # as they arrive
+sketch.merge(other_sketch)            # observations collected elsewhere with the same model
+sketch.vector, sketch.rho, sketch.n
+```
+
+A certificate that rises over time says that the data have moved away from the landmarks
+([`examples/04_streaming_and_drift.py`](examples/04_streaming_and_drift.py)).
+
+### Saving
+
+```python
+model.save("model.npz")
+model = amrep.AMRep.load("model.npz")
+```
+
+### When the certificate says no
+
+```python
+rff = amrep.RandomFourierFeatures(n_features=1024, gamma=model.gamma_, random_state=0).fit(X)
+vectors = rff.transform(samples)      # same input formats; two-sided error, no certificate
+```
+
+### Overview of the interface
+
+| Name | Purpose |
+|---|---|
+| `AMRep` | `fit`, `embed`, `transform`, `certificate`, `features`, `sketch`, `save`, `load` |
+| `Embeddings` | result of `embed`: `vectors`, `rho`, `sizes` |
+| `Sketch` | running embedding of one sample: `update`, `merge`, `vector`, `rho` |
+| `sq_dists`, `mmd2_bounds`, `nearest_neighbors` | comparing vectors |
+| `choose_n_landmarks`, `interpret_certificate` | choosing and judging a model by the certificate |
+| `kmeans_landmarks`, `greedy_cover`, `farthest_point_cover`, `uniform_landmarks`, `covering_radius` | landmark constructions on their own |
+| `mmd2`, `pairwise_mmd2` | exact MMD, for checks |
+| `median_gamma`, `gaussian_kernel` | kernel helpers |
+| `RandomFourierFeatures` | the alternative embedding |
+| `amrep.datasets` | synthetic samples for trying things out |
+
+Every function and class has a docstring; `help(amrep.AMRep)` is the reference.
+
+### Speed
+
+[`benchmarks/speed.py`](benchmarks/speed.py) compares the package with the reference implementation of the
+experiments. On a machine with two cores (seconds):
+
+| Samples | Landmarks | Reference | Package, vectors only | Package, with certificates |
+|---|---|---|---|---|
+| 2,000 × 100 observations | 256 | 1.03 | 0.24 | 0.70 |
+| 2,000 × 100 observations | 1,024 | 13.40 | 1.12 | 6.87 |
+| 20,000 × 5–15 observations | 256 | 2.20 | 0.33 | 0.77 |
+| 20,000 × 5–15 observations | 1,024 | 29.46 | 2.09 | 8.15 |
+
+The vectors and certificates agree with the reference to rounding error. The gain comes from processing all
+samples together in blocks that fit the processor cache, and from applying the triangular whitening matrix in
+place. Building the landmarks takes about as long as in the reference. For comparison, exact MMD between all pairs
+of 500 samples of 100 observations took 19.9 s; embedding them with 1,024 landmarks took 1.75 s including
+certificates, the distances 9 ms, at a median error of 0.19 %.
+
+## Examples
+
+Run them from the repository root after installing the package, for example `python examples/01_quickstart.py`.
+
+| Script | Shows |
+|---|---|
+| [`01_quickstart.py`](examples/01_quickstart.py) | Fit, embed, compare, read the certificate, save and reload |
+| [`02_nearest_neighbour_search.py`](examples/02_nearest_neighbour_search.py) | Classifying samples by their nearest neighbour: exact MMD against AMRep vectors, with timings |
+| [`03_choosing_landmarks.py`](examples/03_choosing_landmarks.py) | Choosing the number of landmarks by the certificate; k-means, cover and uniform landmarks side by side |
+| [`04_streaming_and_drift.py`](examples/04_streaming_and_drift.py) | Updating and merging sketches; how the certificate reveals samples the landmarks do not represent |
+| [`05_when_not_to_use.py`](examples/05_when_not_to_use.py) | Data of growing dimension: the certificate rises, and random Fourier features take over |
+
+## Tests
+
+```
+pip install pytest
+pytest
+```
+
+## Reproducing the experiments
+
+All scripts, their stored results and the instructions are in [`experiments/`](experiments/README.md). They need
+scikit-learn and matplotlib in addition (`pip install ".[experiments]"`).
+
+## The paper
+
+The paper on the follow-up study, *A fixed-landmark approximation of the maximum mean discrepancy: guarantees and
+position among MMD estimators*, is in preparation and will be added to this repository. The section, table and
+figure numbers in [`experiments/`](experiments/README.md) refer to its draft.
+
+## Citing
+
+The method was introduced in
+
+```bibtex
+@article{kohout2018amrep,
+  author  = {Kohout, Jan and Pevn{\'y}, Tom{\'a}{\v{s}}},
+  title   = {Network traffic fingerprinting based on approximated kernel two-sample test},
+  journal = {IEEE Transactions on Information Forensics and Security},
+  volume  = {13},
+  number  = {3},
+  pages   = {788--801},
+  year    = {2018},
+  doi     = {10.1109/TIFS.2017.2768018}
+}
+```
+
+## Licence
+
+This repository (the package, the examples, the tests, the benchmark, and the experiment scripts with their stored
+results) is released under the [MIT licence](LICENSE).
