@@ -45,7 +45,7 @@ what `amrep.mmd2` computes exactly. The standard reference is
 | Path | Content |
 |---|---|
 | [`src/amrep/`](src/amrep) | The Python package: an implementation of AMRep for general use (NumPy and SciPy only) |
-| [`examples/`](examples) | Five short scripts that show how to use the package |
+| [`examples/`](examples) | Six short scripts that show how to use the package, one of them on real data |
 | [`tests/`](tests) | Test suite of the package (pytest) |
 | [`benchmarks/`](benchmarks) | Timing of the package against the reference implementation |
 | [`experiments/`](experiments) | Code and results of every experiment of the follow-up study, with its own [README](experiments/README.md) |
@@ -121,6 +121,45 @@ The thresholds are empirical, and the criterion is sufficient, not necessary: a 
 accuracy is not assured, not that it is absent. The bound `MMD² ≤ d² + (ρ₁ + ρ₂)²` is a theorem and holds always;
 its proof is part of the paper in preparation, and the test suite checks it numerically.
 Neither the number of coordinates of the data nor the size of a cover predicts which case applies.
+
+## A real case: finding similar bird-song recordings
+
+The data are 548 ten-second field recordings of bird song
+([Briggs et al., 2012](https://doi.org/10.1121/1.4707424)). Each recording is a set of 2 to 43 sound segments, a
+segment is described by 38 acoustic features, and the label says whether a Brown Creeper is heard (in 197 of the
+recordings). The task is retrieval: for a new recording, find the most similar one in a database and take its
+label. With MMD as the similarity, every segment of the query is compared with every segment of the database.
+With AMRep, every recording becomes one vector.
+
+![Error against MMD, agreement with the nearest recording of exact MMD, and balanced accuracy, for AMRep and random Fourier features with 16 to 1,024 numbers per recording](examples/06_bird_recordings.png)
+
+The recordings were split twenty times at random into a database (365 recordings) and queries (183). The
+landmarks (k-means, the default), the width of the kernel (the median heuristic, the default) and the scaling of
+the features come from the database only. Thin lines are the splits, lines with markers their means. The numbers
+below are means over the splits.
+
+- **The same answer as exact MMD.** With 1,024 numbers per recording, AMRep returns the recording that exact MMD
+  returns for 97.5 % of the queries, random Fourier features of the same length for 80.7 %. AMRep was ahead in all
+  twenty splits at every length.
+- **The same accuracy with short vectors.** Exact MMD predicts the label with a balanced accuracy of 0.944. AMRep
+  reaches 0.942 with 16 numbers per recording; random Fourier features reach 0.887 with 16 and need 512 to get
+  to 0.944.
+- **Errors of similar size, different in kind.** Up to 128 numbers the two embeddings are about equally far from MMD
+  (12.5 % for both at 64); at 1,024 the error of AMRep is half that of random features (1.5 % against 3.0 %). An
+  AMRep distance is never larger than MMD, while random features err in both directions.
+- **The certificate says so without exact MMD.** The mean certificate of the queries falls from 0.50 with 16
+  landmarks to 0.145 with 1,024, which is under the threshold of 0.15 from the table above.
+- **A simple summary comes close on the label, not on the neighbours.** The plain mean of the segments, 38 numbers
+  and no kernel, gives a balanced accuracy of 0.935 and agrees with the nearest recording of MMD for 46 % of the
+  queries.
+- **Time.** This collection is small, so exact MMD is cheap as well: 0.12 s for all 183 queries on two cores.
+  Building 256 landmarks took 0.25 s, embedding all 548 recordings 0.06 s and the search under a millisecond.
+  The gain in time comes with larger collections (see [Speed](#speed)); at this size the gain is one vector per
+  recording that keeps the neighbours of MMD and works with any tool for Euclidean vectors.
+
+This data set was chosen as a case where AMRep applies: it is one of the seven of the thirteen data sets in
+[`experiments/`](experiments) on which the certificate came down to 0.15 with at most 4,096 landmarks.
+[`examples/06_bird_recordings.py`](examples/06_bird_recordings.py) reproduces the measurements and the figure.
 
 ## Using the package
 
@@ -249,6 +288,8 @@ certificates, the distances 9 ms, at a median error of 0.19 %.
 ## Examples
 
 Run them from the repository root after installing the package, for example `python examples/01_quickstart.py`.
+The first five use synthetic data and need nothing else. The sixth uses real data: fetch it once with
+`python experiments/get_data.py`, and install matplotlib if you want the figure.
 
 | Script | Shows |
 |---|---|
@@ -257,6 +298,7 @@ Run them from the repository root after installing the package, for example `pyt
 | [`03_choosing_landmarks.py`](examples/03_choosing_landmarks.py) | Choosing the number of landmarks by the certificate; k-means, cover and uniform landmarks side by side |
 | [`04_streaming_and_drift.py`](examples/04_streaming_and_drift.py) | Updating and merging sketches; how the certificate reveals samples the landmarks do not represent |
 | [`05_when_not_to_use.py`](examples/05_when_not_to_use.py) | Data of growing dimension: the certificate rises, and random Fourier features take over |
+| [`06_bird_recordings.py`](examples/06_bird_recordings.py) | Real data: retrieving similar bird-song recordings; AMRep against exact MMD, random Fourier features and the mean of the segments |
 
 ## Tests
 
