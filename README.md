@@ -20,6 +20,39 @@ repository holds an implementation for general use and the code of a follow-up s
 statements above, places the method among other estimators of MMD, and tests it on thirteen real data sets. The
 paper on that study is in preparation and is not part of the repository yet.
 
+## What it is for
+
+Use AMRep when the objects you compare are sets of observations, and what tells two objects apart is how their
+observations are distributed, not any single observation. Once every set is a vector, what works on vectors works
+on sets:
+
+- **Nearest-neighbour search and retrieval.** Find the stored samples most similar to a query. Every sample is
+  embedded once; a query then costs one embedding and a search among vectors, with any index for Euclidean
+  distance, instead of a comparison of its observations with the observations of every stored sample. This is the
+  use the method was built for.
+- **Classification of sets (multiple-instance learning).** A bag of instances becomes one vector, so a
+  nearest-neighbour classifier, or any other model that takes vectors, can be trained on bags. The
+  [bird-song example](#a-real-case-finding-similar-bird-song-recordings) below is such a problem.
+- **Clustering and maps of many samples.** The distances between all pairs of N samples need N embeddings instead
+  of N² comparisons of sets.
+- **Monitoring a stream.** The vector of a sample can be updated as observations arrive and merged across
+  machines. Its distance to a reference vector scores how far the current data have moved (a score, not a
+  calibrated test), and a rising certificate says that the data have left what the landmarks cover.
+
+Sets of this kind occur in many places:
+
+| Data | A sample is | Typical question |
+|---|---|---|
+| Network traffic | the packets of a flow, or all communication of a host with one server, each described by size, duration and timing | which application produced this traffic; which flows or servers behave alike (the original application) |
+| Audio and speech | the segments or frames of a recording | which recordings sound alike; who or what is heard |
+| Sensor data and time series | the readings of a recording, or its pairs of consecutive values | which activity, device or regime produced it |
+| Images | the regions or patches of an image | which images show the same kind of content |
+| Molecules and proteins | the conformations of a molecule, the windows of a sequence | which molecules are active (the classic multiple-instance problems) |
+
+The experiments in this repository cover the last four kinds, on thirteen public data sets; network traffic was
+evaluated in the 2018 paper. AMRep did not work equally well on all of them. Whether it works on your data is
+decided by the certificate: see [When to use it, and when not](#when-to-use-it-and-when-not).
+
 ## What MMD is
 
 The maximum mean discrepancy is a distance between probability distributions that is computed from samples. A
