@@ -18,7 +18,7 @@ distance of their vectors.
 AMRep was introduced for fingerprinting network traffic by J. Kohout and T. Pevný (IEEE TIFS, 2018). This
 repository holds an implementation for general use and the code of a follow-up study, which proves the
 statements above, places the method among other estimators of MMD, and tests it on thirteen real data sets. The
-paper on that study is in preparation and is not part of the repository yet.
+study is written up in the report [`paper/main.pdf`](paper/main.pdf).
 
 ## What it is for
 
@@ -82,6 +82,7 @@ what `amrep.mmd2` computes exactly. The standard reference is
 | [`tests/`](tests) | Test suite of the package (pytest) |
 | [`benchmarks/`](benchmarks) | Timing of the package against the reference implementation |
 | [`experiments/`](experiments) | Code and results of every experiment of the follow-up study, with its own [README](experiments/README.md) |
+| [`paper/main.pdf`](paper/main.pdf) | The report on the follow-up study (50 pages) |
 
 The package and the experiments are independent. The experiments use a plain reference implementation
 (`experiments/amrep_reference.py`) that is kept as it was when the stored results were produced; the test
@@ -130,7 +131,8 @@ samples   0 and  60 (classes 0 and 1): 0.2559 <= MMD^2 <= 0.2629   (exact: 0.256
 
 ## When to use it, and when not
 
-These are the conclusions of the follow-up study. The evidence is in [`experiments/`](experiments): the scripts,
+These are the conclusions of the follow-up study (Chapter 7 of the [report](paper/main.pdf)). The evidence is in
+[`experiments/`](experiments): the scripts,
 their stored results, and `exp7_check.py`, which recomputes the numbers quoted below from the result files.
 
 **Use AMRep** when
@@ -152,7 +154,7 @@ data sets:
 
 The thresholds are empirical, and the criterion is sufficient, not necessary: a certificate above 0.15 means that
 accuracy is not assured, not that it is absent. The bound `MMD² ≤ d² + (ρ₁ + ρ₂)²` is a theorem and holds always;
-its proof is part of the paper in preparation, and the test suite checks it numerically.
+its proof is in Chapter 2 of the [report](paper/main.pdf), and the test suite checks it numerically.
 Neither the number of coordinates of the data nor the size of a cover predicts which case applies.
 
 ## A real case: finding similar bird-song recordings
@@ -345,13 +347,35 @@ pytest
 All scripts, their stored results and the instructions are in [`experiments/`](experiments/README.md). They need
 scikit-learn and matplotlib in addition (`pip install ".[experiments]"`).
 
-## The paper
+## The report
 
-The paper on the follow-up study, *A fixed-landmark approximation of the maximum mean discrepancy: guarantees and
-position among MMD estimators*, is in preparation and will be added to this repository. The section, table and
-figure numbers in [`experiments/`](experiments/README.md) refer to its draft.
+[`paper/main.pdf`](paper/main.pdf) is the report on the follow-up study: *A fixed-landmark approximation of the
+maximum mean discrepancy: guarantees and position among MMD estimators* (J. Kohout, December 2026, 50 pages). It
+is a follow-up to the 2018 paper, which was concerned with network traffic only, and treats AMRep as a
+general-purpose approximation of MMD:
+
+- Chapter 2 proves the guarantees: the lower bound, the error identity, the certificate and the bound for covers.
+- Chapter 3 places AMRep among other estimators of MMD by cost, error statement and parameters.
+- Chapters 4 to 6 test it on synthetic data and on thirteen public data sets, against other embeddings.
+- Chapter 7 states when to use AMRep, when not, and how to set it up.
+
+The report was prepared with the help of the AI system Claude, as its first page says. The section, table and
+figure numbers in [`experiments/`](experiments/README.md) refer to it. Its LaTeX source is not part of the
+repository.
 
 ## Citing
+
+The follow-up study is
+
+```bibtex
+@misc{kohout2026amrep,
+  author       = {Kohout, Jan},
+  title        = {A fixed-landmark approximation of the maximum mean discrepancy: guarantees and position among {MMD} estimators},
+  year         = {2026},
+  note         = {Report, 50 pages},
+  howpublished = {\url{https://github.com/honzak88/amrep}}
+}
+```
 
 The method was introduced in
 
@@ -370,5 +394,6 @@ The method was introduced in
 
 ## Licence
 
-This repository (the package, the examples, the tests, the benchmark, and the experiment scripts with their stored
-results) is released under the [MIT licence](LICENSE).
+The code in this repository (the package, the examples, the tests, the benchmark, and the experiment scripts with
+their stored results) is released under the [MIT licence](LICENSE). The licence does not cover the report in
+[`paper/`](paper/main.pdf); all rights to it are reserved.

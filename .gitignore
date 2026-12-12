@@ -1,5 +1,6 @@
-# The paper is in preparation and not published yet. To add it to the repository, delete the next line.
-paper/
+# Of the report only the PDF is published; its LaTeX source stays out of the repository.
+paper/*
+!paper/main.pdf
 # LaTeX
 *.aux
 *.bbl
