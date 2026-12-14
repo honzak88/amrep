@@ -9,6 +9,11 @@ the patches of an image, a bag of instances. MMD is a distance between two such 
 of the other. AMRep maps each sample to a vector once; after that, two samples are compared by the Euclidean
 distance of their vectors.
 
+<p align="center">
+  <img src="docs/sets-to-vectors.png" width="640"
+       alt="Two sets of observations, drawn as clouds of points, and below them the two fixed-length vectors that represent them">
+</p>
+
 - The distance of two vectors **never exceeds** the MMD of the two samples (Gaussian kernel, plain estimate).
 - Every sample comes with a **certificate** ρ between 0 and 1. For two samples, `d² ≤ MMD² ≤ d² + (ρ₁ + ρ₂)²`,
   so the error of each comparison is bounded without computing MMD.
@@ -83,6 +88,7 @@ what `amrep.mmd2` computes exactly. The standard reference is
 | [`benchmarks/`](benchmarks) | Timing of the package against the reference implementation |
 | [`experiments/`](experiments) | Code and results of every experiment of the follow-up study, with its own [README](experiments/README.md) |
 | [`paper/main.pdf`](paper/main.pdf) | The report on the follow-up study (50 pages) |
+| [`docs/`](docs) | The picture at the top of this README |
 
 The package and the experiments are independent. The experiments use a plain reference implementation
 (`experiments/amrep_reference.py`) that is kept as it was when the stored results were produced; the test
