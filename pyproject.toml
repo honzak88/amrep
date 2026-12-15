@@ -15,14 +15,21 @@ keywords = ["maximum mean discrepancy", "MMD", "kernel mean embedding", "Nystrom
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
 ]
 dependencies = ["numpy>=1.22", "scipy>=1.8"]
 
 [project.urls]
+Homepage = "https://github.com/honzak88/amrep"
 Repository = "https://github.com/honzak88/amrep"
 Issues = "https://github.com/honzak88/amrep/issues"
+Paper = "https://arxiv.org/abs/2612.22417"
 
 [project.optional-dependencies]
 test = ["pytest"]
@@ -30,6 +37,9 @@ experiments = ["scikit-learn>=1.3", "matplotlib>=3.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+amrep = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

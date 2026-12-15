@@ -151,9 +151,11 @@ class AMRep:
                "batch_bytes")
 
     def get_params(self, deep: bool = True) -> dict:
+        """Constructor parameters as a dictionary, as in scikit-learn; ``deep`` is accepted and ignored."""
         return {k: getattr(self, k) for k in self._PARAMS}
 
     def set_params(self, **params) -> "AMRep":
+        """Set constructor parameters by name and return the model; it must be fitted again afterwards."""
         for k, v in params.items():
             if k not in self._PARAMS:
                 raise ValueError(f"unknown parameter {k!r}")
@@ -408,6 +410,7 @@ class Sketch:
         return self
 
     def copy(self) -> "Sketch":
+        """An independent sketch of the same model with the same observations seen so far."""
         s = Sketch(self.model)
         s.n, s._sum, s._q = self.n, self._sum.copy(), self._q
         return s

@@ -11,6 +11,20 @@ comparison it enters.
     >>> emb = model.embed(samples)                       # emb.vectors, emb.rho
     >>> d2 = amrep.sq_dists(emb.vectors)                 # approximates squared MMD, from below
     >>> print(amrep.interpret_certificate(emb.rho))      # can the approximation be trusted here?
+
+Rules that keep the results right:
+
+* Vectors are comparable only if they come from the same fitted model.
+* Fit on observations that represent the data to be embedded, and judge the
+  certificate on samples that did not take part in fitting.
+* The kernel treats all coordinates alike: bring the features to comparable
+  scales first, with statistics taken from the training data.
+* Read the certificate before trusting distances. A mean ``rho`` of at most 0.15
+  (``amrep.ACCEPT``) is the tested range. Above 0.3 (``amrep.REJECT``) use more
+  landmarks (:func:`choose_n_landmarks`) or :class:`RandomFourierFeatures`.
+* ``sq_dists`` returns squared distances. They are lower bounds on the squared
+  MMD; :func:`mmd2_bounds` gives the interval for every pair.
+* A 2-D array passed without ``lengths`` is one sample, not one sample per row.
 """
 from . import datasets
 from .kernels import gaussian_kernel, median_gamma, sq_dists

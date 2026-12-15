@@ -10,7 +10,7 @@ of the other. AMRep maps each sample to a vector once; after that, two samples a
 distance of their vectors.
 
 <p align="center">
-  <img src="docs/sets-to-vectors.png" width="640"
+  <img src="https://raw.githubusercontent.com/honzak88/amrep/main/docs/sets-to-vectors.png" width="640"
        alt="Two sets of observations, drawn as clouds of points, and below them the two fixed-length vectors that represent them">
 </p>
 
@@ -82,12 +82,13 @@ what `amrep.mmd2` computes exactly. The standard reference is
 
 | Path | Content |
 |---|---|
-| [`src/amrep/`](src/amrep) | The Python package: an implementation of AMRep for general use (NumPy and SciPy only) |
-| [`examples/`](examples) | Six short scripts that show how to use the package, one of them on real data |
-| [`tests/`](tests) | Test suite of the package (pytest) |
-| [`benchmarks/`](benchmarks) | Timing of the package against the reference implementation |
-| [`experiments/`](experiments) | Code and results of every experiment of the follow-up study, with its own [README](experiments/README.md) |
-| [`docs/`](docs) | The picture at the top of this README |
+| [`src/amrep/`](https://github.com/honzak88/amrep/tree/main/src/amrep) | The Python package: an implementation of AMRep for general use (NumPy and SciPy only) |
+| [`examples/`](https://github.com/honzak88/amrep/tree/main/examples) | Six short scripts that show how to use the package, one of them on real data |
+| [`tests/`](https://github.com/honzak88/amrep/tree/main/tests) | Test suite of the package (pytest) |
+| [`benchmarks/`](https://github.com/honzak88/amrep/tree/main/benchmarks) | Timing of the package against the reference implementation |
+| [`experiments/`](https://github.com/honzak88/amrep/tree/main/experiments) | Code and results of every experiment of the follow-up study, with its own [README](https://github.com/honzak88/amrep/blob/main/experiments/README.md) |
+| [`docs/`](https://github.com/honzak88/amrep/tree/main/docs) | The picture at the top of this README |
+| [`AGENTS.md`](https://github.com/honzak88/amrep/blob/main/AGENTS.md) | Instructions for coding agents that use the package or work in the repository |
 
 The package and the experiments are independent. The experiments use a plain reference implementation
 (`experiments/amrep_reference.py`) that is kept as it was when the stored results were produced; the test
@@ -96,15 +97,33 @@ suite checks the package against it.
 ## Installation
 
 ```
-git clone https://github.com/honzak88/amrep.git
-cd amrep
-pip install .
+pip install amrep
 ```
 
-or, without the examples and experiments, `pip install git+https://github.com/honzak88/amrep.git`.
+Python 3.9 or later with NumPy and SciPy. The package was tested with Python 3.10 (NumPy 2.2, SciPy 1.15) and
+Python 3.13 (NumPy 2.5, SciPy 1.18); older versions are untested.
 
-Python 3.9 or later with NumPy and SciPy. The package is not on PyPI. It was tested with Python 3.10
-(NumPy 2.2, SciPy 1.15) and Python 3.13 (NumPy 2.5, SciPy 1.18); older versions are untested.
+For the examples, the tests and the experiments, clone the repository and install from it:
+
+```
+git clone https://github.com/honzak88/amrep.git
+cd amrep
+pip install -e ".[test]"
+```
+
+### Using it with a coding agent
+
+[`AGENTS.md`](https://github.com/honzak88/amrep/blob/main/AGENTS.md) is written for coding agents such as Claude Code: what the package does, a usage block
+that runs as it stands, and the rules that keep the results right. An agent that works inside a clone of this
+repository reads it by itself. In your own project, point the agent to it, for example:
+
+```
+Install amrep with pip. Before using it, read
+https://raw.githubusercontent.com/honzak88/amrep/main/AGENTS.md and follow the rules there.
+Then embed my sets of observations with amrep and find the nearest neighbours of each set.
+```
+
+The same rules are in the package itself: `help(amrep)` prints them.
 
 ## Quick start
 
@@ -125,7 +144,7 @@ d2 = amrep.sq_dists(emb.vectors)                   # approximates squared MMD be
 lower, upper = amrep.mmd2_bounds(emb)              # lower <= squared MMD <= upper, for every pair
 ```
 
-[`examples/01_quickstart.py`](examples/01_quickstart.py) runs this and checks it against exact MMD:
+[`examples/01_quickstart.py`](https://github.com/honzak88/amrep/blob/main/examples/01_quickstart.py) runs this and checks it against exact MMD:
 
 ```
 accept (mean rho = 0.024 <= 0.15): in the experiments on real data the squared distance was then within 5 % of the squared MMD
@@ -137,7 +156,7 @@ samples   0 and  60 (classes 0 and 1): 0.2559 <= MMD^2 <= 0.2629   (exact: 0.256
 ## When to use it, and when not
 
 These are the conclusions of the follow-up study (Chapter 7 of the [report](https://arxiv.org/abs/2612.22417)). The evidence is in
-[`experiments/`](experiments): the scripts,
+[`experiments/`](https://github.com/honzak88/amrep/tree/main/experiments): the scripts,
 their stored results, and `exp7_check.py`, which recomputes the numbers quoted below from the result files.
 
 **Use AMRep** when
@@ -171,7 +190,7 @@ recordings). The task is retrieval: for a new recording, find the most similar o
 label. With MMD as the similarity, every segment of the query is compared with every segment of the database.
 With AMRep, every recording becomes one vector.
 
-![Error against MMD, agreement with the nearest recording of exact MMD, and balanced accuracy, for AMRep and random Fourier features with 16 to 1,024 numbers per recording](examples/06_bird_recordings.png)
+![Error against MMD, agreement with the nearest recording of exact MMD, and balanced accuracy, for AMRep and random Fourier features with 16 to 1,024 numbers per recording](https://raw.githubusercontent.com/honzak88/amrep/main/examples/06_bird_recordings.png)
 
 The recordings were split twenty times at random into a database (365 recordings) and queries (183). The
 landmarks (k-means, the default), the width of the kernel (the median heuristic, the default) and the scaling of
@@ -198,8 +217,8 @@ below are means over the splits.
   recording that keeps the neighbours of MMD and works with any tool for Euclidean vectors.
 
 This data set was chosen as a case where AMRep applies: it is one of the seven of the thirteen data sets in
-[`experiments/`](experiments) on which the certificate came down to 0.15 with at most 4,096 landmarks.
-[`examples/06_bird_recordings.py`](examples/06_bird_recordings.py) reproduces the measurements and the figure.
+[`experiments/`](https://github.com/honzak88/amrep/tree/main/experiments) on which the certificate came down to 0.15 with at most 4,096 landmarks.
+[`examples/06_bird_recordings.py`](https://github.com/honzak88/amrep/blob/main/examples/06_bird_recordings.py) reproduces the measurements and the figure.
 
 ## Using the package
 
@@ -262,7 +281,7 @@ model, report = amrep.choose_n_landmarks(X_train, held_out_samples, candidates=(
 ```
 
 `report` lists the mean and the largest certificate for every number tried
-([`examples/03_choosing_landmarks.py`](examples/03_choosing_landmarks.py)).
+([`examples/03_choosing_landmarks.py`](https://github.com/honzak88/amrep/blob/main/examples/03_choosing_landmarks.py)).
 
 ### Streaming and merging
 
@@ -274,7 +293,7 @@ sketch.vector, sketch.rho, sketch.n
 ```
 
 A certificate that rises over time says that the data have moved away from the landmarks
-([`examples/04_streaming_and_drift.py`](examples/04_streaming_and_drift.py)).
+([`examples/04_streaming_and_drift.py`](https://github.com/honzak88/amrep/blob/main/examples/04_streaming_and_drift.py)).
 
 ### Saving
 
@@ -309,7 +328,7 @@ Every function and class has a docstring; `help(amrep.AMRep)` is the reference.
 
 ### Speed
 
-[`benchmarks/speed.py`](benchmarks/speed.py) compares the package with the reference implementation of the
+[`benchmarks/speed.py`](https://github.com/honzak88/amrep/blob/main/benchmarks/speed.py) compares the package with the reference implementation of the
 experiments. On a machine with two cores (seconds):
 
 | Samples | Landmarks | Reference | Package, vectors only | Package, with certificates |
@@ -333,12 +352,12 @@ The first five use synthetic data and need nothing else. The sixth uses real dat
 
 | Script | Shows |
 |---|---|
-| [`01_quickstart.py`](examples/01_quickstart.py) | Fit, embed, compare, read the certificate, save and reload |
-| [`02_nearest_neighbour_search.py`](examples/02_nearest_neighbour_search.py) | Classifying samples by their nearest neighbour: exact MMD against AMRep vectors, with timings |
-| [`03_choosing_landmarks.py`](examples/03_choosing_landmarks.py) | Choosing the number of landmarks by the certificate; k-means, cover and uniform landmarks side by side |
-| [`04_streaming_and_drift.py`](examples/04_streaming_and_drift.py) | Updating and merging sketches; how the certificate reveals samples the landmarks do not represent |
-| [`05_when_not_to_use.py`](examples/05_when_not_to_use.py) | Data of growing dimension: the certificate rises, and random Fourier features take over |
-| [`06_bird_recordings.py`](examples/06_bird_recordings.py) | Real data: retrieving similar bird-song recordings; AMRep against exact MMD, random Fourier features and the mean of the segments |
+| [`01_quickstart.py`](https://github.com/honzak88/amrep/blob/main/examples/01_quickstart.py) | Fit, embed, compare, read the certificate, save and reload |
+| [`02_nearest_neighbour_search.py`](https://github.com/honzak88/amrep/blob/main/examples/02_nearest_neighbour_search.py) | Classifying samples by their nearest neighbour: exact MMD against AMRep vectors, with timings |
+| [`03_choosing_landmarks.py`](https://github.com/honzak88/amrep/blob/main/examples/03_choosing_landmarks.py) | Choosing the number of landmarks by the certificate; k-means, cover and uniform landmarks side by side |
+| [`04_streaming_and_drift.py`](https://github.com/honzak88/amrep/blob/main/examples/04_streaming_and_drift.py) | Updating and merging sketches; how the certificate reveals samples the landmarks do not represent |
+| [`05_when_not_to_use.py`](https://github.com/honzak88/amrep/blob/main/examples/05_when_not_to_use.py) | Data of growing dimension: the certificate rises, and random Fourier features take over |
+| [`06_bird_recordings.py`](https://github.com/honzak88/amrep/blob/main/examples/06_bird_recordings.py) | Real data: retrieving similar bird-song recordings; AMRep against exact MMD, random Fourier features and the mean of the segments |
 
 ## Tests
 
@@ -349,7 +368,7 @@ pytest
 
 ## Reproducing the experiments
 
-All scripts, their stored results and the instructions are in [`experiments/`](experiments/README.md). They need
+All scripts, their stored results and the instructions are in [`experiments/`](https://github.com/honzak88/amrep/blob/main/experiments/README.md). They need
 scikit-learn and matplotlib in addition (`pip install ".[experiments]"`).
 
 ## The report
@@ -365,7 +384,7 @@ with network traffic only, and treats AMRep as a general-purpose approximation o
 - Chapter 7 states when to use AMRep, when not, and how to set it up.
 
 The report was prepared with the help of the AI system Claude, as its first page says. The section, table and
-figure numbers in [`experiments/`](experiments/README.md) refer to it. The report itself is not part of this
+figure numbers in [`experiments/`](https://github.com/honzak88/amrep/blob/main/experiments/README.md) refer to it. The report itself is not part of this
 repository.
 
 ## Citing
@@ -402,5 +421,5 @@ The method was introduced in
 ## Licence
 
 The code in this repository (the package, the examples, the tests, the benchmark, and the experiment scripts with
-their stored results) is released under the [MIT licence](LICENSE). The licence does not cover the report, which
+their stored results) is released under the [MIT licence](https://github.com/honzak88/amrep/blob/main/LICENSE). The licence does not cover the report, which
 is published on arXiv under the licence stated there.
