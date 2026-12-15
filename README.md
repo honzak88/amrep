@@ -23,7 +23,7 @@ distance of their vectors.
 AMRep was introduced for fingerprinting network traffic by J. Kohout and T. Pevný (IEEE TIFS, 2018). This
 repository holds an implementation for general use and the code of a follow-up study, which proves the
 statements above, places the method among other estimators of MMD, and tests it on thirteen real data sets. The
-study is written up in the report [`paper/main.pdf`](paper/main.pdf).
+study is written up in a report, [arXiv:2612.22417](https://arxiv.org/abs/2612.22417).
 
 ## What it is for
 
@@ -87,7 +87,6 @@ what `amrep.mmd2` computes exactly. The standard reference is
 | [`tests/`](tests) | Test suite of the package (pytest) |
 | [`benchmarks/`](benchmarks) | Timing of the package against the reference implementation |
 | [`experiments/`](experiments) | Code and results of every experiment of the follow-up study, with its own [README](experiments/README.md) |
-| [`paper/main.pdf`](paper/main.pdf) | The report on the follow-up study (50 pages) |
 | [`docs/`](docs) | The picture at the top of this README |
 
 The package and the experiments are independent. The experiments use a plain reference implementation
@@ -137,7 +136,7 @@ samples   0 and  60 (classes 0 and 1): 0.2559 <= MMD^2 <= 0.2629   (exact: 0.256
 
 ## When to use it, and when not
 
-These are the conclusions of the follow-up study (Chapter 7 of the [report](paper/main.pdf)). The evidence is in
+These are the conclusions of the follow-up study (Chapter 7 of the [report](https://arxiv.org/abs/2612.22417)). The evidence is in
 [`experiments/`](experiments): the scripts,
 their stored results, and `exp7_check.py`, which recomputes the numbers quoted below from the result files.
 
@@ -160,7 +159,7 @@ data sets:
 
 The thresholds are empirical, and the criterion is sufficient, not necessary: a certificate above 0.15 means that
 accuracy is not assured, not that it is absent. The bound `MMD² ≤ d² + (ρ₁ + ρ₂)²` is a theorem and holds always;
-its proof is in Chapter 2 of the [report](paper/main.pdf), and the test suite checks it numerically.
+its proof is in Chapter 2 of the [report](https://arxiv.org/abs/2612.22417), and the test suite checks it numerically.
 Neither the number of coordinates of the data nor the size of a cover predicts which case applies.
 
 ## A real case: finding similar bird-song recordings
@@ -355,10 +354,10 @@ scikit-learn and matplotlib in addition (`pip install ".[experiments]"`).
 
 ## The report
 
-[`paper/main.pdf`](paper/main.pdf) is the report on the follow-up study: *A fixed-landmark approximation of the
-maximum mean discrepancy: guarantees and position among MMD estimators* (J. Kohout, December 2026, 50 pages). It
-is a follow-up to the 2018 paper, which was concerned with network traffic only, and treats AMRep as a
-general-purpose approximation of MMD:
+The report on the follow-up study is *A fixed-landmark approximation of the maximum mean discrepancy: guarantees
+and position among MMD estimators* (J. Kohout, December 2026, 50 pages). It is on arXiv as
+[arXiv:2612.22417](https://arxiv.org/abs/2612.22417). It is a follow-up to the 2018 paper, which was concerned
+with network traffic only, and treats AMRep as a general-purpose approximation of MMD:
 
 - Chapter 2 proves the guarantees: the lower bound, the error identity, the certificate and the bound for covers.
 - Chapter 3 places AMRep among other estimators of MMD by cost, error statement and parameters.
@@ -366,7 +365,7 @@ general-purpose approximation of MMD:
 - Chapter 7 states when to use AMRep, when not, and how to set it up.
 
 The report was prepared with the help of the AI system Claude, as its first page says. The section, table and
-figure numbers in [`experiments/`](experiments/README.md) refer to it. Its LaTeX source is not part of the
+figure numbers in [`experiments/`](experiments/README.md) refer to it. The report itself is not part of this
 repository.
 
 ## Citing
@@ -375,11 +374,13 @@ The follow-up study is
 
 ```bibtex
 @misc{kohout2026amrep,
-  author       = {Kohout, Jan},
-  title        = {A fixed-landmark approximation of the maximum mean discrepancy: guarantees and position among {MMD} estimators},
-  year         = {2026},
-  note         = {Report, 50 pages},
-  howpublished = {\url{https://github.com/honzak88/amrep}}
+  author        = {Kohout, Jan},
+  title         = {A fixed-landmark approximation of the maximum mean discrepancy: guarantees and position among {MMD} estimators},
+  year          = {2026},
+  eprint        = {2612.22417},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.22417}
 }
 ```
 
@@ -401,5 +402,5 @@ The method was introduced in
 ## Licence
 
 The code in this repository (the package, the examples, the tests, the benchmark, and the experiment scripts with
-their stored results) is released under the [MIT licence](LICENSE). The licence does not cover the report in
-[`paper/`](paper/main.pdf); all rights to it are reserved.
+their stored results) is released under the [MIT licence](LICENSE). The licence does not cover the report, which
+is published on arXiv under the licence stated there.

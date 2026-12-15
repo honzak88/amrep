@@ -1,6 +1,5 @@
-# Of the report only the PDF is published; its LaTeX source stays out of the repository.
-paper/*
-!paper/main.pdf
+# The report is published on arXiv; its files stay out of the repository.
+paper/
 # LaTeX
 *.aux
 *.bbl

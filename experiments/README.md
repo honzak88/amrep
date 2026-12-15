@@ -1,8 +1,8 @@
 # Experiments of the follow-up study
 
 This folder holds the code that produced every table and figure of the report on the follow-up study,
-[`../paper/main.pdf`](../paper/main.pdf), and the results it produced. The section, table and figure numbers
-below refer to that report. The folder does not use the package in `../src`: the scripts rely on
+[arXiv:2612.22417](https://arxiv.org/abs/2612.22417), and the results it produced. The section, table and
+figure numbers below refer to that report. The folder does not use the package in `../src`: the scripts rely on
 `amrep_reference.py`, a plain implementation that is kept as it was when the tables were made, so that they can
 be reproduced exactly.
 
